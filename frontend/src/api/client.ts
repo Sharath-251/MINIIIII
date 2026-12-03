@@ -12,11 +12,23 @@ export async function checkHealth(): Promise<boolean> {
   }
 }
 
+export interface ExtractedItem {
+  test_key: string | null;
+  name: string;
+  value: number;
+  unit: string | null;
+  ref_low: number | null;
+  ref_high: number | null;
+  status: "low" | "normal" | "borderline" | "high" | "critical" | "unknown";
+  is_critical: boolean;
+}
+
 export interface UploadResponse {
   filename: string;
   content_type: string;
   size_bytes: number;
   ocr_text: string;
+  extracted_items: ExtractedItem[];
 }
 
 export async function uploadReport(file: File): Promise<UploadResponse> {

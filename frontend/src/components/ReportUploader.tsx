@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { uploadReport, type UploadResponse } from "../api/client";
+import { ExtractedTable } from "./ExtractedTable";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 
 const STEPS = [
@@ -200,24 +201,28 @@ export function ReportUploader() {
         </div>
       )}
 
-      {/* Real OCR Output */}
+      {/* Real OCR Output & Extracted Table */}
       {result && (
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-2xl bg-white p-6 shadow-sm border border-slate-200 space-y-3"
+          className="space-y-6"
         >
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-slate-800">
-              Extracted Report Text
-            </h2>
-            <span className="text-xs text-slate-500">
-              {result.ocr_text.length} characters
-            </span>
+          <ExtractedTable items={result.extracted_items} />
+
+          <div className="rounded-2xl bg-white p-6 shadow-sm border border-slate-200 space-y-3">
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-semibold text-slate-800">
+                Extracted Report Text
+              </h2>
+              <span className="text-xs text-slate-500">
+                {result.ocr_text.length} characters
+              </span>
+            </div>
+            <pre className="whitespace-pre-wrap text-sm text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200 max-h-80 overflow-y-auto font-mono">
+              {result.ocr_text || "No readable text found in this file."}
+            </pre>
           </div>
-          <pre className="whitespace-pre-wrap text-sm text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200 max-h-80 overflow-y-auto font-mono">
-            {result.ocr_text || "No readable text found in this file."}
-          </pre>
         </motion.div>
       )}
     </div>
