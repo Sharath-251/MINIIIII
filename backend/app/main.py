@@ -2,7 +2,9 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.account import router as account_router
+from app.api.admin import router as admin_router
 from app.api.auth import router as auth_router
+from app.api.doctors import router as doctors_router
 from app.api.explain import router as explain_router
 from app.api.federated import router as federated_router
 from app.api.reports import router as reports_router
@@ -20,7 +22,9 @@ app.add_middleware(
 )
 
 app.include_router(account_router)
+app.include_router(admin_router)
 app.include_router(auth_router)
+app.include_router(doctors_router)
 app.include_router(federated_router)
 app.include_router(reports_router)
 app.include_router(shares_router)
