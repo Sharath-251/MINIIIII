@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { uploadReport, type UploadResponse } from "../api/client";
 import { ExtractedTable } from "./ExtractedTable";
+import { SaveNudgeCard } from "./SaveNudgeCard";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 
 const STEPS = [
@@ -57,6 +58,9 @@ export function ReportUploader() {
     try {
       const data = await uploadReport(file);
       setResult(data);
+      if (data.extracted_items?.length) {
+        sessionStorage.setItem("pending_scan", JSON.stringify(data.extracted_items));
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not scan report.");
     } finally {
@@ -209,6 +213,7 @@ export function ReportUploader() {
           className="space-y-6"
         >
           <ExtractedTable items={result.extracted_items} />
+          <SaveNudgeCard />
 
           <div className="rounded-2xl bg-white p-6 shadow-sm border border-slate-200 space-y-3">
             <div className="flex items-center justify-between">
