@@ -57,6 +57,21 @@ def generate_header(rng: random.Random) -> str:
             rng.choice(_PANELS),
             f"Report Date: {year}-{month:02d}-{day:02d}",
             "TEST NAME   RESULT   UNIT   REFERENCE RANGE",
-            "LABORATORY INVESTIGATION REPORT",
+_NAMES = ["Aarav Sharma", "Priya Nair", "John Doe", "Meera Patel", "Rohan Verma", "Ananya Iyer"]
+
+
+def generate_patient_info(rng: random.Random) -> str:
+    """Generate a synthetic patient_info line."""
+    name = rng.choice(_NAMES)
+    age = rng.randint(18, 82)
+    sex = rng.choice(["M", "F", "Male", "Female"])
+    pid = rng.randint(100000, 999999)
+    return rng.choice(
+        [
+            f"Patient Name: {name}",
+            f"Age/Sex: {age} Years / {sex}",
+            f"Patient ID: PT-{pid}",
+            f"Name: {name}   Age: {age}   Gender: {sex}",
+            f"Referred By: Dr. {rng.choice(['K. Rao', 'S. Menon', 'A. Gupta'])}",
         ]
     )
