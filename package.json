@@ -1,0 +1,10 @@
+{
+  "name": "medilens",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n BACKEND,FRONTEND -c teal,cyan \"backend\\venv\\Scripts\\uvicorn.exe app.main:app --app-dir backend --reload --port 8000\" \"npm --prefix frontend run dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
