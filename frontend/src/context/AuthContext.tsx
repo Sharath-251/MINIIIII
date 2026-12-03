@@ -11,8 +11,8 @@ interface AuthContextValue {
   user: AuthUser | null;
   token: string | null;
   loading: boolean;
-  login: (email: string, password: string) => Promise<void>;
-  register: (email: string, password: string) => Promise<void>;
+  login: (email: string, password: string) => Promise<AuthUser>;
+  register: (email: string, password: string) => Promise<AuthUser>;
   logout: () => Promise<void>;
 }
 
@@ -43,7 +43,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .finally(() => setLoading(false));
   }, []);
 
-  const login = async (email: string, password: string) => {
+  const _savePendingScanIfAny = async (accessToken: string, role: string) => {
+    if (role !== "patient") return;
+    const raw = sessionStorage.getItem("pending_scan");
+    if (!raw) return;
+    try {
+      const formData = new FormData();
+      formData.append("extracted_data", raw);
+      const res = await fetch(`${API_BASE_URL}/reports`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${accessToken}` },
+        body: formData,
+      });
+      if (res.ok) {
+        sessionStorage.removeItem("pending_scan");
+      }
+    } catch {
+      // keep pending_scan if network fails
+    }
+  };
+
+  const login = async (email: string, password: string): Promise<AuthUser> => {
     const res = await fetch(`${API_BASE_URL}/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -57,9 +77,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const data = await res.json();
     setToken(data.access_token);
     setUser(data.user);
+    await _savePendingScanIfAny(data.access_token, data.user.role);
+    return data.user;
   };
 
-  const register = async (email: string, password: string) => {
+  const register = async (email: string, password: string): Promise<AuthUser> => {
     const res = await fetch(`${API_BASE_URL}/auth/register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -73,6 +95,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const data = await res.json();
     setToken(data.access_token);
     setUser(data.user);
+    await _savePendingScanIfAny(data.access_token, data.user.role);
+    return data.user;
   };
 
   const logout = async () => {
