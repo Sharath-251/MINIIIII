@@ -57,6 +57,11 @@ def generate_header(rng: random.Random) -> str:
             rng.choice(_PANELS),
             f"Report Date: {year}-{month:02d}-{day:02d}",
             "TEST NAME   RESULT   UNIT   REFERENCE RANGE",
+            "LABORATORY INVESTIGATION REPORT",
+        ]
+    )
+
+
 _NAMES = ["Aarav Sharma", "Priya Nair", "John Doe", "Meera Patel", "Rohan Verma", "Ananya Iyer"]
 
 
@@ -75,3 +80,36 @@ def generate_patient_info(rng: random.Random) -> str:
             f"Referred By: Dr. {rng.choice(['K. Rao', 'S. Menon', 'A. Gupta'])}",
         ]
     )
+
+
+_NOISE_LINES = [
+    "Page 1 of 2",
+    "*** End of Report ***",
+    "----------------------------------------",
+    "Note: Please correlate clinically.",
+    "Sample collected at home.",
+    "Barcode: ||| || ||| |||| |",
+    "Printed on: 10:45 AM",
+]
+
+
+def generate_noise(rng: random.Random) -> str:
+    """Generate a synthetic noise line."""
+    return rng.choice(_NOISE_LINES)
+
+
+def corrupt_ocr(text: str, rng: random.Random, prob: float = 0.25) -> str:
+    """Apply realistic OCR-style corruption: swapped chars, extra spaces, dropped symbols."""
+    if rng.random() > prob:
+        return text
+    chars = list(text)
+    if len(chars) > 4:
+        idx = rng.randint(1, len(chars) - 2)
+        op = rng.choice(["swap", "space", "drop"])
+        if op == "swap":
+            chars[idx], chars[idx + 1] = chars[idx + 1], chars[idx]
+        elif op == "space":
+            chars.insert(idx, " ")
+        elif op == "drop":
+            chars.pop(idx)
+    return "".join(chars)
