@@ -1,0 +1,25 @@
+{
+  "id": "report_02",
+  "lines": [
+    "FBS 132 mg/dL 70 - 99",
+    "HbA1c 6.9 % 4.0 - 5.6",
+    "Total Cholesterol 225 mg/dL 125 - 200"
+  ],
+  "expected": [
+    {
+      "test_key": "glucose_fasting",
+      "value": 132.0,
+      "status": "high"
+    },
+    {
+      "test_key": "hba1c",
+      "value": 6.9,
+      "status": "high"
+    },
+    {
+      "test_key": "total_cholesterol",
+      "value": 225.0,
+      "status": "high"
+    }
+  ]
+}

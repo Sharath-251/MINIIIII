@@ -1,0 +1,25 @@
+{
+  "id": "report_01",
+  "lines": [
+    "Hemoglobin 13.5 g/dL 12.0 - 17.5",
+    "WBC Count 7200 cells/uL 4000 - 11000",
+    "Platelet Count 240 10^3/\u00b5L 150 - 450"
+  ],
+  "expected": [
+    {
+      "test_key": "hemoglobin",
+      "value": 13.5,
+      "status": "normal"
+    },
+    {
+      "test_key": "wbc",
+      "value": 7200.0,
+      "status": "normal"
+    },
+    {
+      "test_key": "platelets",
+      "value": 240.0,
+      "status": "normal"
+    }
+  ]
+}

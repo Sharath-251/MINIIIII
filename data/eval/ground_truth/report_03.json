@@ -1,0 +1,19 @@
+{
+  "id": "report_03",
+  "lines": [
+    "Hemoglobin 6.5 g/dL 12.0 - 17.5",
+    "Platelets 45 10^3/\u00b5L 150 - 450"
+  ],
+  "expected": [
+    {
+      "test_key": "hemoglobin",
+      "value": 6.5,
+      "status": "critical"
+    },
+    {
+      "test_key": "platelets",
+      "value": 45.0,
+      "status": "critical"
+    }
+  ]
+}
