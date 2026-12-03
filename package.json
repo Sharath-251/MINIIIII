@@ -2,6 +2,9 @@
   "name": "medilens",
   "private": true,
   "scripts": {
+    "build": "cd frontend && npm install && npm run build",
+    "start": "backend\\venv\\Scripts\\uvicorn.exe app.main:app --app-dir backend --host 127.0.0.1 --port 8000",
+    "app": "npm run build && npm run start",
     "dev": "concurrently -n BACKEND,FRONTEND -c teal,cyan \"backend\\venv\\Scripts\\uvicorn.exe app.main:app --app-dir backend --reload --port 8000\" \"npm --prefix frontend run dev\""
   },
   "devDependencies": {
