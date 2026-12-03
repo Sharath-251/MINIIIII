@@ -83,6 +83,11 @@ function HomePage() {
               </span>
             )}
           </div>
+          {backendOk === false && (
+            <div className="rounded-xl bg-red-50 border border-red-200 px-4 py-2.5 text-sm text-red-800 font-medium">
+              Backend offline: run <code className="font-mono bg-red-100 px-1.5 py-0.5 rounded">npm run dev</code> from the project root.
+            </div>
+          )}
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-teal-900">
             MediLens
           </h1>
