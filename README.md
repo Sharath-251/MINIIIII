@@ -6,7 +6,14 @@ An accessible, privacy-first medical report explainer that turns complex lab and
 
 ## Running Locally (Windows)
 
-### Backend
+### One-Command Start (Recommended)
+From the project root (`c:\Users\Lenovo\Desktop\MINIII`):
+```powershell
+npm run dev
+```
+This starts both the FastAPI backend (`http://localhost:8000`) and Vite frontend (`http://localhost:5173`) together.
+
+### Backend (Manual)
 ```powershell
 cd backend
 .\venv\Scripts\Activate.ps1
