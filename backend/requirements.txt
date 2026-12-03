@@ -11,3 +11,6 @@ httpx
 pytest
 sqlalchemy
 alembic
+cryptography
+argon2-cffi
+pyjwt
