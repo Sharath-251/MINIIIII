@@ -7,3 +7,8 @@ def to_grayscale(image: np.ndarray) -> np.ndarray:
     if len(image.shape) == 2:
         return image
     return cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+
+def denoise_image(gray: np.ndarray) -> np.ndarray:
+    """Reduce noise while preserving text edges."""
+    return cv2.fastNlMeansDenoising(gray, None, h=10, templateWindowSize=7, searchWindowSize=21)
