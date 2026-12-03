@@ -1,0 +1,17 @@
+{
+  "num_reports": 5,
+  "extraction": {
+    "true_positives": 14,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "range_classification": {
+    "correct": 14,
+    "total": 14,
+    "accuracy": 1.0
+  },
+  "ocr_note": "Tesseract binary not installed in this environment; extraction evaluated on ground-truth lines."
+}
