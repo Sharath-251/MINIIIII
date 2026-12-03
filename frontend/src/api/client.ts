@@ -11,3 +11,27 @@ export async function checkHealth(): Promise<boolean> {
     return false;
   }
 }
+
+export interface UploadResponse {
+  filename: string;
+  content_type: string;
+  size_bytes: number;
+  ocr_text: string;
+}
+
+export async function uploadReport(file: File): Promise<UploadResponse> {
+  const formData = new FormData();
+  formData.append("file", file);
+
+  const res = await fetch(`${API_BASE_URL}/upload`, {
+    method: "POST",
+    body: formData,
+  });
+
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.detail || "Upload failed");
+  }
+
+  return res.json();
+}
