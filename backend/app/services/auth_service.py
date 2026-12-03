@@ -8,6 +8,7 @@ import jwt
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
+from app.models.doctor_profile import DoctorProfile
 from app.models.user import User
 
 _ph = PasswordHasher()
@@ -92,3 +93,34 @@ def get_current_user(
             detail="User not found.",
         )
     return user
+
+
+def require_patient(current_user: User = Depends(get_current_user)) -> User:
+    if current_user.role != "patient":
+        raise HTTPException(status_code=403, detail="Patient role required.")
+    return current_user
+
+
+def require_doctor(current_user: User = Depends(get_current_user)) -> User:
+    if current_user.role != "doctor":
+        raise HTTPException(status_code=403, detail="Doctor role required.")
+    return current_user
+
+
+def require_approved_doctor(
+    current_user: User = Depends(require_doctor),
+    db: Session = Depends(get_db),
+) -> User:
+    profile = db.query(DoctorProfile).filter(DoctorProfile.user_id == current_user.id).first()
+    if not profile or profile.verification_status != "approved":
+        raise HTTPException(
+            status_code=403,
+            detail="Doctor account is pending admin approval.",
+        )
+    return current_user
+
+
+def require_admin(current_user: User = Depends(get_current_user)) -> User:
+    if current_user.role != "admin":
+        raise HTTPException(status_code=403, detail="Admin role required.")
+    return current_user
