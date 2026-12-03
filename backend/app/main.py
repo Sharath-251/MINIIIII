@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.auth import router as auth_router
 from app.api.explain import router as explain_router
 from app.api.reports import router as reports_router
+from app.api.shares import router as shares_router
 from app.api.upload import router as upload_router
 
 app = FastAPI(title="MediLens API", version="0.1.0")
@@ -18,6 +19,7 @@ app.add_middleware(
 
 app.include_router(auth_router)
 app.include_router(reports_router)
+app.include_router(shares_router)
 app.include_router(upload_router)
 app.include_router(explain_router)
 
