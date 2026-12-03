@@ -5,6 +5,7 @@ from app.api.access import router as access_router
 from app.api.account import router as account_router
 from app.api.admin import router as admin_router
 from app.api.auth import router as auth_router
+from app.api.doctor_portal import router as doctor_portal_router
 from app.api.doctors import router as doctors_router
 from app.api.explain import router as explain_router
 from app.api.federated import router as federated_router
@@ -26,6 +27,7 @@ app.include_router(access_router)
 app.include_router(account_router)
 app.include_router(admin_router)
 app.include_router(auth_router)
+app.include_router(doctor_portal_router)
 app.include_router(doctors_router)
 app.include_router(federated_router)
 app.include_router(reports_router)
