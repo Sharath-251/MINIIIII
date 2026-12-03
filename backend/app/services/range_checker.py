@@ -40,3 +40,43 @@ def classify_value(
     if value > high:
         return "borderline" if value <= (high + borderline_margin) else "high"
     return "normal"
+
+
+def is_critical(value: float, critical_low: float | None, critical_high: float | None) -> bool:
+    """Return True if value breaches critical low or critical high thresholds."""
+    if critical_low is not None and value <= critical_low:
+        return True
+    if critical_high is not None and value >= critical_high:
+        return True
+    return False
+
+
+def evaluate_lab_items(items: list[dict]) -> list[dict]:
+    """Normalize extracted items and evaluate them against reference ranges."""
+    evaluated: list[dict] = []
+    for item in items:
+        key = normalize_test_name(item["raw_name"])
+        ref = REFERENCE_RANGES.get(key) if key else None
+        low = ref["low"] if ref else item.get("printed_low")
+        high = ref["high"] if ref else item.get("printed_high")
+        status = classify_value(item["value"], low, high)
+        critical = (
+            is_critical(item["value"], ref.get("critical_low"), ref.get("critical_high"))
+            if ref
+            else False
+        )
+        if critical:
+            status = "critical"
+        evaluated.append(
+            {
+                "test_key": key,
+                "name": ref["canonical_name"] if ref else item["raw_name"],
+                "value": item["value"],
+                "unit": item.get("unit") or (ref["unit"] if ref else None),
+                "ref_low": low,
+                "ref_high": high,
+                "status": status,
+                "is_critical": critical,
+            }
+        )
+    return evaluated

@@ -1,7 +1,9 @@
 import os
 from fastapi import APIRouter, File, HTTPException, UploadFile
 
+from app.services.extractor import extract_lab_items
 from app.services.ocr import extract_text
+from app.services.range_checker import evaluate_lab_items
 
 router = APIRouter()
 
@@ -32,9 +34,12 @@ async def upload_report(file: UploadFile = File(...)):
             detail=f"Could not process file for OCR: {exc}",
         ) from exc
 
+    extracted_items = evaluate_lab_items(extract_lab_items(ocr_text))
+
     return {
         "filename": file.filename,
         "content_type": file.content_type,
         "size_bytes": len(contents),
         "ocr_text": ocr_text,
+        "extracted_items": extracted_items,
     }
