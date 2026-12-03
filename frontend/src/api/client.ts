@@ -1,5 +1,6 @@
 export const API_BASE_URL =
-  import.meta.env.VITE_API_URL || "/api";
+  import.meta.env.VITE_API_URL ||
+  (typeof window !== "undefined" && window.location.port === "8000" ? "" : "/api");
 
 export async function checkHealth(): Promise<boolean> {
   try {
