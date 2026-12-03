@@ -5,8 +5,16 @@ erDiagram
     USERS ||--o{ REPORTS : owns
     USERS ||--o{ STORED_FILES : owns
     USERS ||--o{ SHARE_LINKS : creates
+    USERS ||--o| DOCTOR_PROFILES : has
+    USERS ||--o{ ACCESS_GRANTS : grants
+    USERS ||--o{ DOCTOR_NOTES : writes
+    USERS ||--o{ MESSAGES : sends
+    USERS ||--o{ APPOINTMENT_REQUESTS : requests
     REPORTS ||--o{ STORED_FILES : has
     REPORTS ||--o{ CHAT_MESSAGES : has
+    REPORTS ||--o{ ACCESS_GRANTS : scoped_to
+    REPORTS ||--o{ DOCTOR_NOTES : annotated_by
+    REPORTS ||--o{ DOCTOR_ACCESS_LOGS : audited_by
     SHARE_LINKS ||--o{ ACCESS_LOGS : records
 
     USERS {
