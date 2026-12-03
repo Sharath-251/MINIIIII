@@ -21,3 +21,15 @@ def parse_value(line: str) -> float | None:
         return float(match.group(1))
     except ValueError:
         return None
+
+
+UNIT_PATTERN = re.compile(
+    r"\b(g/dL|mg/dL|mmol/L|µIU/mL|uIU/mL|mIU/L|U/L|IU/L|pg/mL|ng/mL|ng/dL|%|cells/µL|cells/uL|10\^3/µL|10\^6/µL|K/uL|M/uL|million/µL|lakhs/cumm|cumm)\b",
+    re.IGNORECASE,
+)
+
+
+def parse_unit(line: str) -> str | None:
+    """Extract a lab measurement unit from an OCR line."""
+    match = UNIT_PATTERN.search(line)
+    return match.group(1) if match else None
