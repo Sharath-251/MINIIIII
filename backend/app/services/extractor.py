@@ -33,3 +33,39 @@ def parse_unit(line: str) -> str | None:
     """Extract a lab measurement unit from an OCR line."""
     match = UNIT_PATTERN.search(line)
     return match.group(1) if match else None
+
+
+def parse_reference_range(line: str) -> tuple[float | None, float | None, str | None]:
+    """Extract a printed reference range like '12.0 - 16.0' from an OCR line."""
+    match = re.search(r"(\d+(?:\.\d+)?)\s*[-–to]+\s*(\d+(?:\.\d+)?)", line)
+    if not match:
+        return None, None, None
+    try:
+        low = float(match.group(1))
+        high = float(match.group(2))
+        return low, high, f"{low} - {high}"
+    except ValueError:
+        return None, None, None
+
+
+def extract_lab_items(ocr_text: str) -> list[dict]:
+    """Parse structured lab test items from raw OCR text."""
+    items: list[dict] = []
+    for raw_line in ocr_text.splitlines():
+        name = parse_test_name(raw_line)
+        value = parse_value(raw_line)
+        if not name or value is None:
+            continue
+        unit = parse_unit(raw_line)
+        ref_low, ref_high, ref_text = parse_reference_range(raw_line)
+        items.append(
+            {
+                "raw_name": name,
+                "value": value,
+                "unit": unit,
+                "printed_range": ref_text,
+                "printed_low": ref_low,
+                "printed_high": ref_high,
+            }
+        )
+    return items
