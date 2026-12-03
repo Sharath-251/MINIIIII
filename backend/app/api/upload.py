@@ -1,6 +1,8 @@
 import os
 from fastapi import APIRouter, File, HTTPException, UploadFile
 
+from app.services.ocr import extract_text
+
 router = APIRouter()
 
 ALLOWED_TYPES = {"image/jpeg", "image/png", "application/pdf"}
@@ -22,8 +24,17 @@ async def upload_report(file: UploadFile = File(...)):
             status_code=413,
             detail=f"File too large. Maximum size is {MAX_UPLOAD_BYTES // (1024 * 1024)} MB.",
         )
+    try:
+        ocr_text = extract_text(contents, file.content_type)
+    except Exception as exc:
+        raise HTTPException(
+            status_code=422,
+            detail=f"Could not process file for OCR: {exc}",
+        ) from exc
+
     return {
         "filename": file.filename,
         "content_type": file.content_type,
         "size_bytes": len(contents),
+        "ocr_text": ocr_text,
     }
