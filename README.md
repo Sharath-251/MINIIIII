@@ -2,7 +2,7 @@
 
 An accessible, privacy-first medical report explainer that turns complex lab and clinical documents into clear, plain-language insights.
 
-**Status:** Phase 4 complete
+**Status:** Project complete
 
 ## Running Locally (Windows)
 
