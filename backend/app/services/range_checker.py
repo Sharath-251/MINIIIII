@@ -23,3 +23,20 @@ def normalize_test_name(raw_name: str) -> str | None:
         if alias in cleaned:
             return key
     return None
+
+
+def classify_value(
+    value: float,
+    low: float | None,
+    high: float | None,
+) -> str:
+    """Classify a numeric value as low, normal, borderline, or high."""
+    if low is None or high is None:
+        return "unknown"
+    span = max(high - low, 1e-6)
+    borderline_margin = 0.05 * span
+    if value < low:
+        return "borderline" if value >= (low - borderline_margin) else "low"
+    if value > high:
+        return "borderline" if value <= (high + borderline_margin) else "high"
+    return "normal"
