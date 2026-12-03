@@ -27,3 +27,36 @@ def generate_lab_row(rng: random.Random) -> str:
         ]
     )
     return fmt
+
+
+_HOSPITALS = [
+    "City General Hospital",
+    "Sunrise Diagnostics",
+    "Metro Clinical Lab",
+    "Apollo Health Center",
+    "GreenValley Medical Lab",
+]
+
+_PANELS = [
+    "Complete Blood Count (CBC)",
+    "Lipid Profile",
+    "Liver Function Test (LFT)",
+    "Thyroid Panel",
+    "Comprehensive Metabolic Panel",
+]
+
+
+def generate_header(rng: random.Random) -> str:
+    """Generate a synthetic header line."""
+    year = rng.randint(2022, 2026)
+    month = rng.randint(1, 12)
+    day = rng.randint(1, 28)
+    return rng.choice(
+        [
+            rng.choice(_HOSPITALS),
+            rng.choice(_PANELS),
+            f"Report Date: {year}-{month:02d}-{day:02d}",
+            "TEST NAME   RESULT   UNIT   REFERENCE RANGE",
+            "LABORATORY INVESTIGATION REPORT",
+        ]
+    )
