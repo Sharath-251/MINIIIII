@@ -8,6 +8,7 @@ venv/
 .venv/
 env/
 .pytest_cache/
+*.db
 
 # Node
 node_modules/
