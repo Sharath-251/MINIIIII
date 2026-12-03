@@ -48,7 +48,7 @@ async def add_security_headers(request: Request, call_next):
     return response
 
 
-_FRONTEND_DIST = Path(__file__).resolve().parents[2].parent / "frontend" / "dist"
+_FRONTEND_DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
 if _FRONTEND_DIST.exists():
     app.mount("/assets", StaticFiles(directory=_FRONTEND_DIST / "assets"), name="assets")
 
