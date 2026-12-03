@@ -19,8 +19,8 @@ export function SignUpPage() {
     setError(null);
     setSubmitting(true);
     try {
-      await register(email, password);
-      navigate("/");
+      const created = await register(email, password);
+      navigate(created.role === "doctor" ? "/doctor" : "/medical-file", { replace: true });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not sign up");
     } finally {

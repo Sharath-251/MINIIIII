@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useAuth } from "../context/AuthContext";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
@@ -7,6 +7,7 @@ import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 export function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const reducedMotion = usePrefersReducedMotion();
 
   const [email, setEmail] = useState("");
@@ -19,8 +20,17 @@ export function LoginPage() {
     setError(null);
     setSubmitting(true);
     try {
-      await login(email, password);
-      navigate("/");
+      const loggedIn = await login(email, password);
+      const from = (location.state as { from?: { pathname: string } } | null)?.from?.pathname;
+      if (from) {
+        navigate(from, { replace: true });
+      } else if (loggedIn.role === "doctor") {
+        navigate("/doctor", { replace: true });
+      } else if (loggedIn.role === "admin") {
+        navigate("/admin", { replace: true });
+      } else {
+        navigate("/medical-file", { replace: true });
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not log in");
     } finally {
