@@ -14,7 +14,9 @@ def parse_test_name(line: str) -> str | None:
 
 def parse_value(line: str) -> float | None:
     """Extract the primary numeric result value from an OCR line."""
-    match = re.search(r"(?<![\d.])(\d+(?:\.\d+)?)(?![\d.])", line)
+    name = parse_test_name(line)
+    rest = line[len(name):] if name else line
+    match = re.search(r"(?<![\d.])(\d+(?:\.\d+)?)(?![\d.])", rest)
     if not match:
         return None
     try:
