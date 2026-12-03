@@ -1,17 +1,20 @@
 import { useEffect, useState } from "react";
-import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { motion } from "framer-motion";
 import { checkHealth } from "./api/client";
+import { Navbar } from "./components/Navbar";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { ReportUploader } from "./components/ReportUploader";
-import { AuthProvider, useAuth } from "./context/AuthContext";
+import { AuthProvider } from "./context/AuthContext";
 import { usePrefersReducedMotion } from "./hooks/usePrefersReducedMotion";
+import { AdminApprovalsPage } from "./pages/AdminApprovalsPage";
+import { DoctorDashboardPage } from "./pages/DoctorDashboardPage";
 import { LoginPage } from "./pages/LoginPage";
+import { MedicalFilePage } from "./pages/MedicalFilePage";
 import { SignUpPage } from "./pages/SignUpPage";
 
 function HomePage() {
   const [backendOk, setBackendOk] = useState<boolean | null>(null);
-  const { user, logout } = useAuth();
   const reducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
@@ -25,45 +28,15 @@ function HomePage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-teal-50 via-slate-50 to-sky-50 text-slate-900 py-8 px-4 sm:px-6">
-      <nav className="max-w-4xl mx-auto flex items-center justify-between mb-8">
-        <Link to="/" className="text-xl font-bold text-teal-900">
-          MediLens
-        </Link>
-        <div className="flex items-center gap-3 text-sm">
-          {user ? (
-            <>
-              <span className="text-slate-600 hidden sm:inline">{user.email}</span>
-              <button
-                type="button"
-                onClick={logout}
-                className="px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer"
-              >
-                Log out
-              </button>
-            </>
-          ) : (
-            <>
-              <Link to="/login" className="text-teal-800 font-medium hover:underline">
-                Log in
-              </Link>
-              <Link
-                to="/signup"
-                className="px-3.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-medium"
-              >
-                Sign up
-              </Link>
-            </>
-          )}
-        </div>
-      </nav>
+    <div className="min-h-screen flex flex-col bg-gradient-to-br from-teal-50 via-slate-50 to-sky-50 text-slate-900">
+      <Navbar />
 
-      <div className="max-w-3xl mx-auto space-y-8">
+      <main className="flex-1 max-w-4xl w-full mx-auto py-10 px-4 sm:px-6 space-y-12">
         <motion.header
           initial={reducedMotion ? false : { opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="text-center space-y-3"
+          className="text-center space-y-4"
         >
           <div className="flex justify-center">
             {backendOk !== null && (
@@ -83,21 +56,47 @@ function HomePage() {
               </span>
             )}
           </div>
+
           {backendOk === false && (
-            <div className="rounded-xl bg-red-50 border border-red-200 px-4 py-2.5 text-sm text-red-800 font-medium">
-              Backend offline: run <code className="font-mono bg-red-100 px-1.5 py-0.5 rounded">npm run dev</code> from the project root.
+            <div className="rounded-xl bg-red-50 border border-red-200 px-4 py-2.5 text-sm text-red-800 font-medium max-w-lg mx-auto">
+              Backend offline: run{" "}
+              <code className="font-mono bg-red-100 px-1.5 py-0.5 rounded">npm run dev</code>{" "}
+              from the project root.
             </div>
           )}
+
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-teal-900">
-            MediLens
+            Understand your lab report in seconds
           </h1>
           <p className="text-lg text-slate-600 max-w-xl mx-auto">
-            Upload your lab report to see what your numbers mean in clear, everyday language.
+            Upload a photo or PDF of your medical report. Processed in memory only — nothing is saved in guest mode.
           </p>
         </motion.header>
 
-        <ReportUploader />
-      </div>
+        <section className="grid sm:grid-cols-3 gap-4 text-center">
+          {[
+            { step: "1. Upload", desc: "Drop a JPG, PNG, or PDF lab report." },
+            { step: "2. Extract", desc: "We read values and check normal ranges." },
+            { step: "3. Understand", desc: "See clear results or save to your encrypted file." },
+          ].map((item) => (
+            <div
+              key={item.step}
+              className="rounded-2xl bg-white/80 p-5 border border-slate-200 shadow-sm"
+            >
+              <h2 className="font-semibold text-teal-900">{item.step}</h2>
+              <p className="text-sm text-slate-600 mt-1">{item.desc}</p>
+            </div>
+          ))}
+        </section>
+
+        <section id="scan">
+          <ReportUploader />
+        </section>
+      </main>
+
+      <footer className="border-t border-slate-200 bg-white/70 py-6 px-4 text-center text-xs text-slate-500">
+        This explanation is for understanding only and is not medical advice.
+      </footer>
     </div>
   );
 }
@@ -114,7 +113,23 @@ export function App() {
             path="/medical-file"
             element={
               <ProtectedRoute>
-                <div className="p-8 text-center">Medical File (Encrypted)</div>
+                <MedicalFilePage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/doctor"
+            element={
+              <ProtectedRoute>
+                <DoctorDashboardPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute>
+                <AdminApprovalsPage />
               </ProtectedRoute>
             }
           />
